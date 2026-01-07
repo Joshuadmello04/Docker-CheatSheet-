@@ -1,4 +1,5 @@
-"""Docker Cheat Sheet — Build • Ship • Run
+"""DOCKER CHEAT SHEET — BUILD • SHIP • RUN
+======================================
 
 “Works on my machine” ends here.
 
@@ -8,68 +9,79 @@ A clean, exam-safe, lab-tested Docker cheat sheet based strictly on:
 - Real execution flow used in labs & exams
 
 
-Docker Mental Model
--------------------
-Dockerfile  ->  Image  ->  Container
+----------------------------------------------------------------
+DOCKER MENTAL MODEL (REMEMBER THIS FIRST)
+----------------------------------------------------------------
+Dockerfile  →  Image  →  Container
               (Blueprint) (Running Process)
 
-Image      : packaged app + dependencies
-Container  : running instance of an image
-Docker     : engine that runs Linux processes cleanly
+Image      : Packaged application + dependencies
+Container  : Running instance of an image
+Docker     : Engine that runs Linux processes in isolation
+
+Rule of thumb:
+You RUN containers, not images.
 
 
-What is Docker
---------------
+----------------------------------------------------------------
+WHAT IS DOCKER
+----------------------------------------------------------------
 Docker is a containerization platform that:
-- Packages applications with dependencies
-- Runs services in isolated containers
-- Solves Dev / Test / Prod mismatch
+- Packages applications with all dependencies
+- Runs each service in isolated containers
+- Eliminates Dev / Test / Prod mismatch
 
 Why Docker?
 - Dependency hell
-- Long setup times
+- Long setup time
 - Different OS environments
 
-Docker fixes the matrix from hell.
+Docker fixes the “matrix from hell”.
 
 
-Containers vs Virtual Machines
-------------------------------
+----------------------------------------------------------------
+CONTAINERS VS VIRTUAL MACHINES
+----------------------------------------------------------------
 Virtual Machine:
-App + Libs + OS  ->  GBs  ->  Slow boot
+App + Libraries + OS  →  GBs  →  Slow boot
 
 Container:
-App + Libs  ->  MBs  ->  Fast boot
+App + Libraries       →  MBs  →  Fast boot
 
-Containers share the host OS kernel -> lighter & faster.
-
-
-Image vs Container
-------------------
-Image      = template / package / plan
-Container  = running instance of an image
-
-One image can create multiple containers.
+Key difference:
+Containers share the host OS kernel → lighter & faster.
 
 
-Test Docker Installation
-------------------------
+----------------------------------------------------------------
+IMAGE VS CONTAINER
+----------------------------------------------------------------
+Image      = Template / Package / Plan
+Container  = Running instance of an image
+
+One image can create MANY containers.
+
+
+----------------------------------------------------------------
+TEST DOCKER INSTALLATION
+----------------------------------------------------------------
 docker run hello-world
 
-If this runs, Docker is installed correctly.
+If this runs successfully → Docker is installed correctly.
 
 
-Docker Image Commands
----------------------
+----------------------------------------------------------------
+DOCKER IMAGE COMMANDS
+----------------------------------------------------------------
 docker images
 docker rmi <IMAGE_ID>
 
-Rule:
-You cannot delete an image if a container exists from it.
+IMPORTANT RULE:
+You CANNOT delete an image if a container exists from it.
 
 
-Docker Container Commands
--------------------------
+----------------------------------------------------------------
+DOCKER CONTAINER COMMANDS
+----------------------------------------------------------------
 List containers:
 docker ps
 docker ps -a
@@ -94,73 +106,85 @@ Remove containers:
 docker rm josh
 docker rm <CONTAINER_ID>
 docker rm f5f 553 bec
-(First 3 characters of ID are enough)
+(First 3 characters of the container ID are enough)
 
 
-Logs & Inspect
---------------
+----------------------------------------------------------------
+LOGS & INSPECTION (DEBUGGING)
+----------------------------------------------------------------
 docker logs josh
 docker inspect josh
 
-logs    -> application output
-inspect -> IP, mounts, env vars, state
+logs    → Application output
+inspect → IP address, mounts, environment variables, state
 
 
-Time-Based Containers
----------------------
+----------------------------------------------------------------
+TIME-BASED / BACKGROUND CONTAINERS
+----------------------------------------------------------------
 docker run ubuntu sleep 20
 docker run -d ubuntu sleep 15
 
-Used for testing and background jobs.
+Used for:
+- Testing
+- Background jobs
+- Short-lived tasks
 
 
-Image Tags
-----------
+----------------------------------------------------------------
+IMAGE TAGS
+----------------------------------------------------------------
 docker run redis
 docker run redis:4.0
 
 Default tag : latest
-Tags        : image versioning
+Tags        : Image version control
 
 
-Port Mapping
-------------
+----------------------------------------------------------------
+PORT MAPPING
+----------------------------------------------------------------
 Host Port : Container Port
 
 docker run -p 80:5000 knagendra0521/simple-webapp
 docker run -p 8000:5000 knagendra0521/simple-webapp
 
-Exposes container services to the host.
+Purpose:
+Expose container services to the host machine.
 
 
-Volume Mapping (Persistence)
-----------------------------
+----------------------------------------------------------------
+VOLUME MAPPING (DATA PERSISTENCE)
+----------------------------------------------------------------
 docker run -v /opt/datadir:/var/lib/mysql mysql
 
 Host Directory  <->  Container Directory
-Data survives container deletion.
+
+Data survives even if the container is deleted.
 
 
-CMD vs ENTRYPOINT
------------------
+----------------------------------------------------------------
+CMD VS ENTRYPOINT
+----------------------------------------------------------------
 CMD:
 - Default command
-- Can be overridden
+- Can be overridden at runtime
 
 FROM ubuntu
 CMD ["sleep", "5"]
 
 ENTRYPOINT:
 - Fixed command
-- Arguments appended
+- Arguments are appended
 
 FROM ubuntu
 ENTRYPOINT ["sleep"]
 CMD ["5"]
 
 
-Docker Networking
------------------
+----------------------------------------------------------------
+DOCKER NETWORKING
+----------------------------------------------------------------
 Default networks:
 bridge (default)
 host
@@ -174,19 +198,21 @@ docker network create --driver bridge --subnet 182.18.0.0/16 custom-network
 Containers communicate using DNS service names.
 
 
-Docker Storage Internals
-------------------------
+----------------------------------------------------------------
+DOCKER STORAGE INTERNALS
+----------------------------------------------------------------
 /var/lib/docker
  |-- containers
  |-- images
  |-- volumes
 
-Image layers     -> read-only
-Container layer  -> read-write (copy-on-write)
+Image layers     → Read-only
+Container layer  → Read-write (copy-on-write)
 
 
-Docker Compose (Multi-Container)
---------------------------------
+----------------------------------------------------------------
+DOCKER COMPOSE (MULTI-CONTAINER APPS)
+----------------------------------------------------------------
 version: "2"
 services:
   web:
@@ -200,12 +226,13 @@ docker-compose up
 docker-compose down
 
 Used for:
-- Multi-service apps
-- Local development
+- Multi-service applications
+- Local development environments
 
 
-Docker Swarm (Orchestration)
-----------------------------
+----------------------------------------------------------------
+DOCKER SWARM (ORCHESTRATION)
+----------------------------------------------------------------
 docker swarm init
 docker swarm join --token <token>
 docker service create --replicas=3 my-web-server
@@ -216,8 +243,9 @@ Swarm handles:
 - High availability
 
 
-Final Truth
------------
+----------------------------------------------------------------
+FINAL TRUTH (MEMORISE THIS)
+----------------------------------------------------------------
 Images don’t run. Containers do.
 Containers are cattle, not pets.
 """
